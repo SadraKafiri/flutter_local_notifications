@@ -533,7 +533,7 @@ public class FlutterLocalNotificationsPlugin
       NotificationDetails notificationDetails,
       NotificationCompat.Builder builder) {
     if (!StringUtils.isNullOrEmpty(notificationDetails.icon)) {
-      builder.setSmallIcon(getDrawableResourceId(context, notificationDetails.icon));
+      builder.setSmallIcon(getSmallIconResourceId(context, notificationDetails.icon));
     } else {
       SharedPreferences sharedPreferences =
           context.getSharedPreferences(SHARED_PREFERENCES_KEY, Context.MODE_PRIVATE);
@@ -567,7 +567,7 @@ public class FlutterLocalNotificationsPlugin
           builder.setSmallIcon(fallbackIcon);
         }
       } else {
-        builder.setSmallIcon(getDrawableResourceId(context, defaultIcon));
+        builder.setSmallIcon(getSmallIconResourceId(context, defaultIcon));
       }
     }
   }
@@ -907,6 +907,11 @@ public class FlutterLocalNotificationsPlugin
     }
     scheduledNotificationsToSave.add(notificationDetails);
     saveScheduledNotifications(context, scheduledNotificationsToSave);
+  }
+
+  private static int getSmallIconResourceId(Context context, String name) {
+    int resourceId = getDrawableResourceId(context, name);
+    return resourceId != 0 ? resourceId : context.getApplicationInfo().icon;
   }
 
   private static int getDrawableResourceId(Context context, String name) {

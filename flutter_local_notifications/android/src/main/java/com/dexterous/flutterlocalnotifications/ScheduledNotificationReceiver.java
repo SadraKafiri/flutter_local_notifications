@@ -58,7 +58,11 @@ public class ScheduledNotificationReceiver extends BroadcastReceiver {
       Type type = new TypeToken<NotificationDetails>() {}.getType();
       NotificationDetails notificationDetails = gson.fromJson(notificationDetailsJson, type);
 
-      FlutterLocalNotificationsPlugin.showNotification(context, notificationDetails);
+      try {
+        FlutterLocalNotificationsPlugin.showNotification(context, notificationDetails);
+      } catch (Exception e) {
+        Log.e(TAG, "Failed to show notification. ID: " + notificationDetails.id, e);
+      }
       FlutterLocalNotificationsPlugin.scheduleNextNotification(context, notificationDetails);
     }
   }
